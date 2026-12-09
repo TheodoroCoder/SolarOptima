@@ -179,76 +179,30 @@
 
             <!-- Container Responsivo 16:9 -->
             <div id="slideWrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner">
-                <!-- 
-                    DICA PARA FIXAR SUA APRESENTAÇÃO DEFINITIVAMENTE NO CÓDIGO:
-                    Substitua a <div id="placeholderBox"> abaixo por:
-                    <iframe src="COLE_SEU_LINK_DE_INCORPORACAO_AQUI" class="absolute inset-0 w-full h-full border-0" allowfullscreen="true"></iframe>
-                -->
-                <div id="placeholderBox" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white">
-                    <div class="text-5xl mb-4">📊</div>
-                    <h3 class="text-xl sm:text-2xl font-bold mb-2">Sua Apresentação Aparecerá Aqui</h3>
-                    <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed">
-                        Cole o link de incorporação (Embed) do seu <strong class="text-amber-400">Google Apresentações</strong>, <strong class="text-amber-400">Canva</strong>, <strong class="text-amber-400">OneDrive</strong> ou <strong class="text-amber-400">PDF</strong> no campo acima e clique em <em>Carregar Slides</em>.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção Simulador Interativo -->
-    <section id="simulador" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <!-- Controles do Simulador -->
-            <div class="lg:col-span-7 space-y-5">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-amber-500 mb-2">Simulador de Ganho de Eficiência</h2>
-                    <p class="text-slate-300 text-sm sm:text-base">
-                        Veja o impacto estimado de aplicar técnicas de otimização em um sistema fotovoltaico padrão:
-                    </p>
-                </div>
-
-                <div>
-                    <label for="tracker" class="block text-sm font-medium text-slate-200 mb-2">
-                        Sistema de Rastreamento (Tracker):
-                    </label>
-                    <select id="tracker" onchange="calcularGanho()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <option value="0">Estrutura Fixa (+0%)</option>
-                        <option value="15">Tracker 1 Eixo (+15%)</option>
-                        <option value="22">Tracker 2 Eixos (+22%)</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="otimizador" class="block text-sm font-medium text-slate-200 mb-2">
-                        Eletrônica de Potência (MPPT / Otimizadores):
-                    </label>
-                    <select id="otimizador" onchange="calcularGanho()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <option value="0">Inversor String Convencional (+0%)</option>
-                        <option value="8">Inversor com Otimizadores / Microinversor (+8%)</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="limpeza" class="block text-sm font-medium text-slate-200 mb-2">
-                        Frequência de Limpeza e O&M:
-                    </label>
-                    <select id="limpeza" onchange="calcularGanho()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <option value="0">Apenas Chuva / Sem Cronograma (+0%)</option>
-                        <option value="6">Limpeza Periódica + Termografia (+6%)</option>
-                    </select>
-                </div>
+                <iframe 
+                    src="https://www.canva.com/design/DAHdQ3ZrIF0/a_rwsBsKlehJnPRAGYxC_w/view?embed" 
+                    class="absolute inset-0 w-full h-full border-0" 
+                    allowfullscreen="true" 
+                    allow="fullscreen" 
+                    mozallowfullscreen="true" 
+                    webkitallowfullscreen="true"
+                    title="Apresentação Otimização da Energia Solar"
+                ></iframe>
             </div>
 
-            <!-- Resultado do Simulador -->
-            <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700 rounded-2xl p-8 text-center flex flex-col justify-center">
-                <span class="text-xs uppercase tracking-widest font-semibold text-slate-400">
-                    Ganho Estimado de Geração
-                </span>
-                <div id="resultadoGanho" class="text-5xl sm:text-6xl font-extrabold text-emerald-400 my-4 transition-all">
-                    +0%
-                </div>
-                <p id="descricaoGanho" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Sistema operando em configuração básica sem otimizações adicionais. Selecione as melhorias ao lado para visualizar o aumento potencial.
+            <!-- Botão de Fallback / Abrir em Nova Aba -->
+            <div class="mt-6 text-center">
+                <a 
+                    id="fallbackPresentationBtn"
+                    href="https://www.canva.com/design/DAHdQ3ZrIF0/a_rwsBsKlehJnPRAGYxC_w/view" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm transition-all shadow-md hover:-translate-y-0.5"
+                >
+                    <span>Abrir Apresentação em Nova Aba ↗</span>
+                </a>
+                <p class="text-xs text-slate-500 mt-2">
+                    Caso o seu navegador ou painel de pré-visualização bloqueie a exibição incorporada acima, utilize o botão para abrir os slides diretamente.
                 </p>
             </div>
         </div>
@@ -295,9 +249,15 @@
             fecharAlerta();
             const input = document.getElementById('slideUrlInput').value.trim();
             const wrapper = document.getElementById('slideWrapper');
+            const fallbackBtn = document.getElementById('fallbackPresentationBtn');
 
             if (!input) {
                 mostrarAlerta('Por favor, insira o link de incorporação (embed) da sua apresentação.');
+                return;
+            }
+
+            if (input.includes('canva.link/')) {
+                mostrarAlerta('Links curtos (canva.link) não carregam em iframe. Use o link completo de Incorporar (Embed) do Canva.');
                 return;
             }
 
@@ -316,11 +276,23 @@
                 embedUrl = embedUrl.replace(/\/edit.*$/, '/embed?start=false&loop=false&delayms=3000');
             }
 
+            // Garante o parâmetro ?embed em links do Canva
+            if (embedUrl.includes('canva.com/design/') && !embedUrl.includes('embed')) {
+                embedUrl += embedUrl.includes('?') ? '&embed' : '?embed';
+            }
+
+            // Atualiza também o link do botão de abertura em nova aba
+            const directUrl = embedUrl.replace(/([?&])embed(&|$)/, '$1').replace(/[?&]$/, '');
+            if (fallbackBtn) {
+                fallbackBtn.href = directUrl;
+            }
+
             wrapper.innerHTML = `
                 <iframe 
                     src="${embedUrl}" 
                     class="absolute inset-0 w-full h-full border-0" 
                     allowfullscreen="true" 
+                    allow="fullscreen" 
                     mozallowfullscreen="true" 
                     webkitallowfullscreen="true"
                     title="Apresentação Otimização da Energia Solar"
