@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarOptima | Otimização da Energia Solar</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        solar: {
+                            primary: '#f59e0b',
+                            dark: '#d97706',
+                            navy: '#0f172a',
+                            accent: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="fixed top-0 left-0 w-full bg-slate-900/95 backdrop-blur-md text-white z-50 shadow-lg border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-2 text-xl sm:text-2xl font-extrabold text-amber-500 tracking-tight">
+                <span>☀️</span>
+                <span>SolarOptima</span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#inicio" class="text-slate-200 hover:text-amber-400 transition-colors">Início</a>
+                <a href="#pilares" class="text-slate-200 hover:text-amber-400 transition-colors">Estratégias</a>
+                <a href="#apresentacao" class="text-slate-200 hover:text-amber-400 transition-colors">Apresentação</a>
+                <a href="#simulador" class="text-slate-200 hover:text-amber-400 transition-colors">Simulador</a>
+            </nav>
+
+            <!-- Botão Menu Mobile -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Abrir Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400">Início</a>
+            <a href="#pilares" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400">Estratégias</a>
+            <a href="#apresentacao" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400">Apresentação</a>
+            <a href="#simulador" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-amber-400">Simulador</a>
+        </div>
+    </header>
+
+    <!-- Seção Hero (Capa) -->
+    <section id="inicio" class="relative pt-32 pb-24 sm:pt-40 sm:pb-32 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white overflow-hidden">
+        <!-- Imagem de Fundo com Fallback -->
+        <img 
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80" 
+            alt="Usina de Energia Solar" 
+            onerror="this.src='https://placehold.co/1600x900/0f172a/f59e0b?text=Energia+Solar+Otimizada'"
+            class="absolute inset-0 w-full h-full object-cover opacity-25"
+        >
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-slate-900/95"></div>
+
+        <div class="relative max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold mb-6">
+                Eficiência Fotovoltaica & Inteligência Energética
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                Maximizando o Potencial da <span class="text-amber-500">Energia Solar</span>
+            </h1>
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Descubra como tecnologias de rastreamento, inversores inteligentes, manutenção preditiva e gestão de dados aumentam a eficiência da geração fotovoltaica.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#apresentacao" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-base transition-all shadow-lg shadow-amber-500/25 hover:-translate-y-0.5">
+                    Ver Apresentação Completa
+                </a>
+                <a href="#simulador" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-base border border-slate-700 transition-all">
+                    Testar Simulador
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Principais Pilares de Otimização -->
+    <section id="pilares" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">Principais Pilares de Otimização</h2>
+            <p class="text-slate-600 text-base sm:text-lg">
+                Fatores técnicos e operacionais que elevam o rendimento de usinas e sistemas fotovoltaicos.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200/80 border-t-4 border-t-amber-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                <div class="text-4xl mb-4">🧭</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Ângulo e Rastreamento</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    O ajuste correto de inclinação (tilt) e azimute, somado ao uso de rastreadores solares (trackers), pode elevar a captação de irradiação em até 25%.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200/80 border-t-4 border-t-amber-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">MPPT e Microinversores</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Otimizadores de potência e rastreamento do ponto de máxima potência (MPPT) mitigam perdas causadas por sombreamento parcial e descasamento de módulos.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200/80 border-t-4 border-t-amber-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                <div class="text-4xl mb-4">🧼</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Limpeza e Manutenção</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    O acúmulo de poeira (soiling) reduz drasticamente a geração. Cronogramas baseados em dados e inspeção termográfica evitam pontos quentes (hotspots).
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200/80 border-t-4 border-t-amber-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                <div class="text-4xl mb-4">🔋</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Armazenamento e IA</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Baterias inteligentes e algoritmos de previsão climática otimizam o despacho de energia nos horários de pico e aumentam o autoconsumo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção da Apresentação Incorporada -->
+    <section id="apresentacao" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/70">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Apresentação: Otimização da Energia Solar</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Navegue pelos slides diretamente abaixo ou carregue o link da sua apresentação.
+                </p>
+            </div>
+
+            <!-- Caixa de Alerta / Feedback Inline (Substituindo alert()) -->
+            <div id="feedbackAlert" class="hidden mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center justify-between">
+                <span id="feedbackMessage">Por favor, insira o link de incorporação da sua apresentação.</span>
+                <button onclick="fecharAlerta()" class="text-red-500 hover:text-red-800 font-bold ml-4">✕</button>
+            </div>
+
+            <!-- Controles de Carregamento -->
+            <div class="flex flex-col sm:flex-row gap-3 bg-slate-100 p-4 rounded-2xl mb-6 border border-slate-200">
+                <input 
+                    type="text" 
+                    id="slideUrlInput" 
+                    placeholder="Cole aqui o link de incorporação (Google Slides, Canva, OneDrive ou PDF)..." 
+                    class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                >
+                <button 
+                    onclick="carregarApresentacao()" 
+                    class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+                >
+                    Carregar Slides
+                </button>
+            </div>
+
+            <!-- Container Responsivo 16:9 -->
+            <div id="slideWrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 shadow-inner">
+                <!-- 
+                    DICA PARA FIXAR SUA APRESENTAÇÃO DEFINITIVAMENTE NO CÓDIGO:
+                    Substitua a <div id="placeholderBox"> abaixo por:
+                    <iframe src="COLE_SEU_LINK_DE_INCORPORACAO_AQUI" class="absolute inset-0 w-full h-full border-0" allowfullscreen="true"></iframe>
+                -->
+                <div id="placeholderBox" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white">
+                    <div class="text-5xl mb-4">📊</div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2">Sua Apresentação Aparecerá Aqui</h3>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed">
+                        Cole o link de incorporação (Embed) do seu <strong class="text-amber-400">Google Apresentações</strong>, <strong class="text-amber-400">Canva</strong>, <strong class="text-amber-400">OneDrive</strong> ou <strong class="text-amber-400">PDF</strong> no campo acima e clique em <em>Carregar Slides</em>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Simulador Interativo -->
+    <section id="simulador" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Controles do Simulador -->
+            <div class="lg:col-span-7 space-y-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-amber-500 mb-2">Simulador de Ganho de Eficiência</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Veja o impacto estimado de aplicar técnicas de otimização em um sistema fotovoltaico padrão:
+                    </p>
+                </div>
+
+                <div>
+                    <label for="tracker" class="block text-sm font-medium text-slate-200 mb-2">
+                        Sistema de Rastreamento (Tracker):
+                    </label>
+                    <select id="tracker" onchange="calcularGanho()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="0">Estrutura Fixa (+0%)</option>
+                        <option value="15">Tracker 1 Eixo (+15%)</option>
+                        <option value="22">Tracker 2 Eixos (+22%)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="otimizador" class="block text-sm font-medium text-slate-200 mb-2">
+                        Eletrônica de Potência (MPPT / Otimizadores):
+                    </label>
+                    <select id="otimizador" onchange="calcularGanho()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="0">Inversor String Convencional (+0%)</option>
+                        <option value="8">Inversor com Otimizadores / Microinversor (+8%)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="limpeza" class="block text-sm font-medium text-slate-200 mb-2">
+                        Frequência de Limpeza e O&M:
+                    </label>
+                    <select id="limpeza" onchange="calcularGanho()" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="0">Apenas Chuva / Sem Cronograma (+0%)</option>
+                        <option value="6">Limpeza Periódica + Termografia (+6%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Resultado do Simulador -->
+            <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700 rounded-2xl p-8 text-center flex flex-col justify-center">
+                <span class="text-xs uppercase tracking-widest font-semibold text-slate-400">
+                    Ganho Estimado de Geração
+                </span>
+                <div id="resultadoGanho" class="text-5xl sm:text-6xl font-extrabold text-emerald-400 my-4 transition-all">
+                    +0%
+                </div>
+                <p id="descricaoGanho" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Sistema operando em configuração básica sem otimizações adicionais. Selecione as melhorias ao lado para visualizar o aumento potencial.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-8 px-4 mt-12 border-t border-slate-800">
+        <p class="text-sm">
+            &copy; 2026 SolarOptima — Projeto Otimização da Energia Solar. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- Lógica Interativa JavaScript -->
+    <script>
+        // Toggle do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fecha o menu mobile ao clicar em qualquer link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Funções de Feedback Visual (sem usar alert)
+        function mostrarAlerta(mensagem) {
+            const alertBox = document.getElementById('feedbackAlert');
+            const alertMsg = document.getElementById('feedbackMessage');
+            alertMsg.innerText = mensagem;
+            alertBox.classList.remove('hidden');
+        }
+
+        function fecharAlerta() {
+            document.getElementById('feedbackAlert').classList.add('hidden');
+        }
+
+        // Carregamento da Apresentação no Iframe 16:9
+        function carregarApresentacao() {
+            fecharAlerta();
+            const input = document.getElementById('slideUrlInput').value.trim();
+            const wrapper = document.getElementById('slideWrapper');
+
+            if (!input) {
+                mostrarAlerta('Por favor, insira o link de incorporação (embed) da sua apresentação.');
+                return;
+            }
+
+            let embedUrl = input;
+
+            // Caso o usuário cole uma tag <iframe> inteira, extrai apenas o atributo src
+            if (input.includes('<iframe')) {
+                const srcMatch = input.match(/src=["']([^"']+)["']/i);
+                if (srcMatch && srcMatch[1]) {
+                    embedUrl = srcMatch[1];
+                }
+            }
+
+            // Converte automaticamente links /edit do Google Apresentações para /embed
+            if (embedUrl.includes('docs.google.com/presentation') && embedUrl.includes('/edit')) {
+                embedUrl = embedUrl.replace(/\/edit.*$/, '/embed?start=false&loop=false&delayms=3000');
+            }
+
+            wrapper.innerHTML = `
+                <iframe 
+                    src="${embedUrl}" 
+                    class="absolute inset-0 w-full h-full border-0" 
+                    allowfullscreen="true" 
+                    mozallowfullscreen="true" 
+                    webkitallowfullscreen="true"
+                    title="Apresentação Otimização da Energia Solar"
+                ></iframe>
+            `;
+        }
+
+        // Cálculo em Tempo Real do Simulador de Eficiência
+        function calcularGanho() {
+            const tracker = parseInt(document.getElementById('tracker').value, 10) || 0;
+            const otimizador = parseInt(document.getElementById('otimizador').value, 10) || 0;
+            const limpeza = parseInt(document.getElementById('limpeza').value, 10) || 0;
+
+            const total = tracker + otimizador + limpeza;
+            const resultadoEl = document.getElementById('resultadoGanho');
+            const descEl = document.getElementById('descricaoGanho');
+
+            resultadoEl.innerText = `+${total}%`;
+
+            if (total === 0) {
+                descEl.innerText = 'Sistema operando em configuração básica sem otimizações adicionais. Selecione as melhorias ao lado para visualizar o aumento potencial.';
+            } else if (total <= 15) {
+                descEl.innerText = 'Bom ganho operacional! O sistema já reduz perdas térmicas, sujeira acumulada e sombreamento.';
+            } else if (total <= 28) {
+                descEl.innerText = 'Ótimo desempenho! A combinação de tecnologias eleva significativamente a geração diária de energia.';
+            } else {
+                descEl.innerText = 'Performance máxima! O conjunto completo de otimizações extrai o maior rendimento possível e acelera o retorno sobre o investimento (ROI).';
+            }
+        }
+    </script>
+</body>
+</html>
